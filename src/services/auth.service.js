@@ -36,7 +36,7 @@ const loginUser = async (credentials) => {
     const { user_email, user_password } = credentials;
 
     if (!user_email || !user_password) {
-        throw new Error('El correo eletrónico y la contraseña son requeridos');
+        throw new Error('El correo electrónico y la contraseña son requeridos');
     }
 
      const user = await findUserByUserEmail(user_email);
@@ -52,7 +52,7 @@ const loginUser = async (credentials) => {
     const passwordIsValid = await comparePassword(user_password, user.user_password);
 
     if (!passwordIsValid) {
-        throw new Error('Correo eletrónico o contraseña invalida.');
+        throw new Error('Correo electrónico o contraseña invalida.');
     }
 
     const token = generateToken({
